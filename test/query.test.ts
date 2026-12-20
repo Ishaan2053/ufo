@@ -78,6 +78,8 @@ describe("filterQuery", () => {
     { input: "/foo", out: "/foo" },
     { input: "/foo?bar=1", out: "/foo" },
     { input: "/foo?bar=1&baz=2", out: "/foo?baz=2" },
+    { input: "HTTP://A.com/x", out: "HTTP://A.com/x" },
+    { input: "mailto:a@b", out: "mailto:a@b" },
   ];
   const predicate = (key: string) => key !== "bar";
 
