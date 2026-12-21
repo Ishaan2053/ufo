@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { parseURL, parseHost, parseFilename } from "../src";
+import { parseURL, parseHost, parseFilename, parsePath } from "../src";
 
 describe("parseURL", () => {
   const tests = [
@@ -293,4 +293,10 @@ describe("parseFilename", () => {
       ).toStrictEqual(t.out);
     });
   }
+});
+
+describe("parsePath", () => {
+  test("defaults to an empty path when called without input", () => {
+    expect(parsePath()).toStrictEqual({ pathname: "", search: "", hash: "" });
+  });
 });
